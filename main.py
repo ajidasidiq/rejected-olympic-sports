@@ -29,6 +29,8 @@ def gate_check(text):
         return False, "entry must be at most 200 bytes, got %d" % len(encoded)
     if any(ord(ch) < 32 for ch in text):
         return False, "entry must not contain control characters"
+    if not any(ch.isalpha() for ch in text):
+        return False, "entry must contain at least one letter"
     if text != text.strip():
         return False, "entry must not have leading or trailing whitespace"
     return True, "ok"
